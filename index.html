@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipFlow — TikTok Creator Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f11;
+  --surface: #18181c;
+  --surface2: #222228;
+  --border: #2e2e38;
+  --border2: #3e3e4e;
+  --text: #f0f0f4;
+  --text2: #9898b0;
+  --text3: #5a5a70;
+  --accent: #5b6ef5;
+  --accent2: #7b8fff;
+  --green: #22c55e;
+  --green-bg: #14291e;
+  --amber: #f59e0b;
+  --amber-bg: #2a2010;
+  --red: #ef4444;
+  --red-bg: #2a1414;
+  --blue: #3b82f6;
+  --blue-bg: #0f1e36;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; }
+a { color: inherit; text-decoration: none; }
+
+/* LOGIN */
+#login-screen {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: var(--bg);
+}
+.login-box {
+  width: 380px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 40px; position: relative; overflow: hidden;
+}
+.login-box::before {
+  content: ''; position: absolute; top: -80px; right: -80px;
+  width: 200px; height: 200px; background: var(--accent);
+  border-radius: 50%; opacity: 0.08; filter: blur(40px);
+}
+.login-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
+.login-logo-icon {
+  width: 40px; height: 40px; background: var(--accent);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+}
+.login-logo-icon svg { width: 22px; height: 22px; fill: white; }
+.login-logo-name { font-size: 20px; font-weight: 600; }
+.login-logo-sub { font-size: 11px; color: var(--text3); font-weight: 400; }
+.login-heading { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+.login-sub { font-size: 13px; color: var(--text2); margin-bottom: 28px; }
+.form-group { margin-bottom: 16px; }
+.form-label { font-size: 12px; font-weight: 500; color: var(--text2); margin-bottom: 6px; display: block; letter-spacing: 0.04em; text-transform: uppercase; }
+.form-input {
+  width: 100%; padding: 10px 14px; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px;
+  outline: none; transition: border-color 0.2s;
+}
+.form-input:focus { border-color: var(--accent); }
+.form-hint { font-size: 11px; color: var(--text3); margin-top: 20px; text-align: center; }
+.form-hint b { color: var(--text2); }
+.btn-primary {
+  width: 100%; padding: 11px; background: var(--accent); border: none; border-radius: 8px;
+  color: white; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+  cursor: pointer; margin-top: 8px; transition: opacity 0.2s, transform 0.1s;
+}
+.btn-primary:hover { opacity: 0.9; }
+.btn-primary:active { transform: scale(0.98); }
+.login-error { display: none; background: var(--red-bg); border: 1px solid var(--red); color: var(--red); padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
+
+/* APP */
+#app { display: none; min-height: 100vh; }
+.sidebar {
+  width: 220px; background: var(--surface); border-right: 1px solid var(--border);
+  position: fixed; top: 0; left: 0; height: 100vh; display: flex; flex-direction: column;
+  padding: 20px 0;
+}
+.sidebar-logo { display: flex; align-items: center; gap: 9px; padding: 0 20px 24px; }
+.sidebar-logo-icon {
+  width: 30px; height: 30px; background: var(--accent); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.sidebar-logo-icon svg { width: 16px; height: 16px; fill: white; }
+.sidebar-logo-name { font-size: 16px; font-weight: 600; }
+.sidebar-section { padding: 0 12px; margin-bottom: 4px; }
+.sidebar-label { font-size: 10px; font-weight: 600; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 8px 4px; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px;
+  cursor: pointer; color: var(--text2); font-size: 13px; font-weight: 500; transition: all 0.15s;
+  margin-bottom: 2px;
+}
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: rgba(91,110,245,0.15); color: var(--accent2); }
+.nav-icon { width: 16px; height: 16px; flex-shrink: 0; opacity: 0.7; }
+.nav-item.active .nav-icon { opacity: 1; }
+.sidebar-footer { margin-top: auto; padding: 16px 12px; border-top: 1px solid var(--border); }
+.user-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.user-row:hover { background: var(--surface2); }
+.user-avatar {
+  width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #5b6ef5, #a78bfa);
+  display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: white; flex-shrink: 0;
+}
+.user-name { font-size: 13px; font-weight: 500; }
+.user-plan { font-size: 11px; color: var(--text3); }
+
+.main { margin-left: 220px; min-height: 100vh; }
+.topbar {
+  position: sticky; top: 0; background: rgba(15,15,17,0.85); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between; z-index: 10;
+}
+.topbar-title { font-size: 16px; font-weight: 600; }
+.topbar-sub { font-size: 12px; color: var(--text3); }
+.topbar-actions { display: flex; gap: 10px; align-items: center; }
+.btn-sm {
+  padding: 7px 14px; border-radius: 7px; font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s; border: none;
+}
+.btn-ghost { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+.btn-ghost:hover { color: var(--text); border-color: var(--border2); }
+.btn-accent { background: var(--accent); color: white; }
+.btn-accent:hover { opacity: 0.85; }
+.btn-green { background: #16a34a; color: white; }
+.btn-green:hover { opacity: 0.85; }
+.btn-amber { background: #d97706; color: white; }
+.btn-amber:hover { opacity: 0.85; }
+.btn-red { background: var(--red); color: white; }
+.btn-red:hover { opacity: 0.85; }
+
+.page { display: none; padding: 28px; }
+.page.active { display: block; }
+
+/* STATS */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px;
+}
+.stat-label { font-size: 11px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+.stat-value { font-size: 26px; font-weight: 600; margin-bottom: 4px; }
+.stat-delta { font-size: 12px; color: var(--green); }
+.stat-delta.down { color: var(--red); }
+
+/* TABLE */
+.section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px; }
+.section-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.section-title { font-size: 14px; font-weight: 600; }
+.section-sub { font-size: 12px; color: var(--text3); }
+.filter-row { display: flex; gap: 8px; padding: 14px 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.filter-btn { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer; border: 1px solid var(--border); background: transparent; color: var(--text2); transition: all 0.15s; }
+.filter-btn:hover { border-color: var(--border2); color: var(--text); }
+.filter-btn.active { background: rgba(91,110,245,0.15); border-color: var(--accent); color: var(--accent2); }
+.search-input {
+  margin-left: auto; padding: 5px 12px; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 6px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 13px; outline: none; width: 180px;
+}
+.search-input:focus { border-color: var(--accent); }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; padding: 10px 20px; text-align: left; border-bottom: 1px solid var(--border); }
+td { padding: 14px 20px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.015); }
+.thumb { width: 56px; height: 40px; border-radius: 6px; object-fit: cover; background: var(--surface2); flex-shrink: 0; }
+.thumb-placeholder { width: 56px; height: 40px; border-radius: 6px; background: var(--surface2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.video-title-cell { display: flex; align-items: center; gap: 12px; }
+.video-info-title { font-size: 13px; font-weight: 500; }
+.video-info-cap { font-size: 12px; color: var(--text3); max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.badge-draft { background: var(--surface2); color: var(--text3); border: 1px solid var(--border); }
+.badge-scheduled { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+.badge-posted { background: var(--green-bg); color: var(--green); border: 1px solid rgba(34,197,94,0.3); }
+.badge-failed { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+.action-group { display: flex; gap: 6px; }
+.icon-btn { width: 28px; height: 28px; border-radius: 6px; background: var(--surface2); border: 1px solid var(--border); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.icon-btn:hover { border-color: var(--border2); background: var(--border); }
+.icon-btn svg { width: 13px; height: 13px; fill: var(--text2); }
+
+/* LOG */
+.log-list { padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; }
+.log-item { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; color: var(--text2); }
+.log-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.log-dot.success { background: var(--green); }
+.log-dot.info { background: var(--blue); }
+.log-dot.warn { background: var(--amber); }
+.log-dot.error { background: var(--red); }
+.log-time { color: var(--text3); font-family: 'DM Mono', monospace; font-size: 11px; flex-shrink: 0; margin-left: auto; }
+
+/* MODAL */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  z-index: 100; align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 28px; width: 480px; max-width: 92vw; position: relative;
+}
+.modal-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.modal-sub { font-size: 13px; color: var(--text2); margin-bottom: 24px; }
+.modal-close { position: absolute; top: 20px; right: 20px; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text3); font-size: 16px; }
+.modal-close:hover { color: var(--text); }
+.modal-preview { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 20px; display: flex; gap: 12px; align-items: center; }
+.modal-preview-thumb { width: 64px; height: 48px; border-radius: 6px; background: var(--border); flex-shrink: 0; overflow: hidden; }
+.modal-preview-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.modal-preview-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.modal-preview-date { font-size: 12px; color: var(--text3); }
+.modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.datetime-input {
+  width: 100%; padding: 9px 12px; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none;
+}
+.datetime-input:focus { border-color: var(--accent); }
+textarea.form-input { resize: vertical; min-height: 80px; }
+
+/* ANALYTICS */
+.analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.chart-container { position: relative; height: 200px; }
+.bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 160px; padding-bottom: 4px; }
+.bar-wrap { display: flex; flex-direction: column; align-items: center; flex: 1; gap: 6px; }
+.bar { background: var(--accent); border-radius: 4px 4px 0 0; width: 100%; transition: opacity 0.15s; cursor: pointer; }
+.bar:hover { opacity: 0.7; }
+.bar-label { font-size: 10px; color: var(--text3); }
+.bar-val { font-size: 10px; color: var(--text2); }
+.analytics-table table th, .analytics-table table td { padding: 10px 16px; }
+.trend-up { color: var(--green); font-size: 12px; }
+.trend-down { color: var(--red); font-size: 12px; }
+
+/* SCHEDULE */
+.schedule-list { display: flex; flex-direction: column; gap: 0; }
+.schedule-item { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+.schedule-item:last-child { border-bottom: none; }
+.schedule-time { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text2); min-width: 110px; }
+.schedule-bar { width: 3px; height: 36px; border-radius: 2px; background: var(--amber); flex-shrink: 0; }
+.schedule-info { flex: 1; }
+.schedule-title { font-size: 13px; font-weight: 500; }
+.schedule-cap { font-size: 12px; color: var(--text3); }
+
+/* ACCOUNT */
+.account-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.account-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: border-color 0.15s; }
+.account-card:hover { border-color: var(--border2); }
+.account-card.selected { border-color: var(--accent); background: rgba(91,110,245,0.05); }
+.account-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; flex-shrink: 0; }
+.account-name { font-size: 14px; font-weight: 500; }
+.account-handle { font-size: 12px; color: var(--text3); }
+.account-followers { font-size: 11px; color: var(--text2); margin-top: 4px; }
+
+/* TOAST */
+.toast-container { position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; gap: 8px; z-index: 200; pointer-events: none; }
+.toast {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px 16px; display: flex; align-items: center; gap: 10px; font-size: 13px;
+  transform: translateY(10px); opacity: 0; transition: all 0.3s; pointer-events: all;
+  max-width: 300px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* EMPTY */
+.empty-state { padding: 48px 20px; text-align: center; color: var(--text3); }
+.empty-state svg { width: 40px; height: 40px; fill: var(--text3); opacity: 0.3; margin-bottom: 12px; }
+.empty-state p { font-size: 13px; }
+
+/* TOGGLE SWITCH */
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; }
+.toggle-label { font-size: 13px; font-weight: 500; }
+.toggle-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.toggle-switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider { position: absolute; inset: 0; background: var(--border2); border-radius: 999px; cursor: pointer; transition: background 0.2s; }
+.toggle-slider::before { content: ''; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: white; border-radius: 50%; transition: transform 0.2s; }
+.toggle-switch input:checked + .toggle-slider { background: var(--accent); }
+.toggle-switch input:checked + .toggle-slider::before { transform: translateX(18px); }
+.ai-label-badge { display: inline-flex; align-items: center; gap: 4px; background: rgba(91,110,245,0.12); border: 1px solid rgba(91,110,245,0.3); color: var(--accent2); font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 8px; }
+
+/* VIDEO PREVIEW */
+.video-preview-wrap { position: relative; width: 100%; aspect-ratio: 9/16; max-width: 180px; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #000; }
+.video-preview-bg { width: 100%; height: 100%; object-fit: cover; }
+.video-preview-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; }
+.video-preview-caption { font-size: 11px; font-weight: 600; color: white; text-shadow: 0 1px 4px rgba(0,0,0,0.8); line-height: 1.4; margin-bottom: 8px; }
+.video-preview-subtitle { background: rgba(0,0,0,0.75); color: white; font-size: 12px; font-weight: 500; padding: 4px 8px; border-radius: 4px; text-align: center; margin-bottom: 6px; animation: subtitle-cycle 3s steps(1) infinite; }
+@keyframes subtitle-cycle { 0%{opacity:1} 33%{opacity:0} 66%{opacity:1} }
+.video-preview-ui { display: flex; align-items: center; justify-content: space-between; }
+.video-preview-account { display: flex; align-items: center; gap: 5px; font-size: 10px; color: rgba(255,255,255,0.85); font-weight: 600; }
+.video-preview-dot { width: 4px; height: 4px; background: var(--green); border-radius: 50%; animation: blink 1s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.video-preview-actions { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.preview-action-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; color: white; font-size: 9px; }
+.preview-action-icon { width: 22px; height: 22px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+.preview-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 36px; height: 36px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,0.6); cursor: pointer; }
+.preview-play-btn svg { width: 16px; height: 16px; fill: white; margin-left: 2px; }
+.preview-playing .preview-play-btn { display: none; }
+
+/* SIDEBAR FOOTER LINKS */
+.footer-links { padding: 8px 12px 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+.footer-link { font-size: 10px; color: var(--text3); cursor: pointer; text-decoration: underline; text-decoration-color: var(--border2); }
+.footer-link:hover { color: var(--text2); }
+
+/* JSON LOG */
+.log-json-toggle { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent2); cursor: pointer; margin-left: 4px; padding: 1px 6px; border: 1px solid rgba(123,143,255,0.3); border-radius: 4px; background: rgba(91,110,245,0.08); white-space: nowrap; }
+.log-json-toggle:hover { background: rgba(91,110,245,0.18); }
+.log-json-block { display: none; margin-top: 6px; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; font-family: 'DM Mono', monospace; font-size: 10px; line-height: 1.7; white-space: pre; overflow-x: auto; }
+.log-json-block.open { display: block; }
+.json-key { color: #7b8fff; }
+.json-str { color: #86efac; }
+.json-num { color: #fcd34d; }
+.json-bool { color: #f9a8d4; }
+
+/* OAUTH MODAL */
+.oauth-steps { display: flex; gap: 0; margin-bottom: 24px; }
+.oauth-step { flex: 1; text-align: center; position: relative; }
+.oauth-step::after { content: ''; position: absolute; top: 13px; right: -50%; width: 100%; height: 1px; background: var(--border); z-index: 0; }
+.oauth-step:last-child::after { display: none; }
+.oauth-step-dot { width: 26px; height: 26px; border-radius: 50%; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--text3); margin: 0 auto 6px; position: relative; z-index: 1; }
+.oauth-step.active .oauth-step-dot { background: var(--accent); border-color: var(--accent); color: white; }
+.oauth-step.done .oauth-step-dot { background: var(--green); border-color: var(--green); color: white; }
+.oauth-step-label { font-size: 10px; color: var(--text3); }
+.oauth-step.active .oauth-step-label { color: var(--accent2); }
+.oauth-step.done .oauth-step-label { color: var(--green); }
+.oauth-screen { display: none; }
+.oauth-screen.active { display: block; }
+.tiktok-perm-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.tiktok-perm-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.tiktok-perm-item:last-child { border-bottom: none; }
+.perm-check { width: 16px; height: 16px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; font-size: 9px; color: white; font-weight: 700; }
+.perm-info { flex: 1; }
+.perm-name { font-weight: 500; margin-bottom: 2px; }
+.perm-desc { font-size: 11px; color: var(--text3); }
+.oauth-token-box { background: var(--surface2); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; padding: 12px 14px; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--green); line-height: 1.8; margin-bottom: 12px; }
+.oauth-success-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--green-bg); border: 2px solid var(--green); display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 16px; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.54V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+      </div>
+      <div>
+        <div class="login-logo-name">ClipFlow</div>
+        <div class="login-logo-sub">TikTok Creator Studio</div>
+      </div>
+    </div>
+    <div class="login-heading">ログイン / Sign in</div>
+    <div class="login-sub">アカウントにアクセスしてください</div>
+    <div class="login-error" id="login-error">メールアドレスまたはパスワードが正しくありません</div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" id="login-email" type="email" placeholder="you@example.com" value="demo@clipflow.app">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="login-pass" type="password" placeholder="••••••••" value="demo1234">
+    </div>
+    <button class="btn-primary" onclick="doLogin()">ログイン / Sign In</button>
+    <div class="form-hint">デモ用: <b>demo@clipflow.app</b> / <b>demo1234</b></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.54V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+      </div>
+      <span class="sidebar-logo-name">ClipFlow</span>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main</div>
+      <div class="nav-item active" onclick="showPage('posts', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+        Post Manager <span style="font-size:10px;color:var(--text3);margin-left:auto;">投稿管理</span>
+      </div>
+      <div class="nav-item" onclick="showPage('schedule', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        Schedule <span style="font-size:10px;color:var(--text3);margin-left:auto;">予約一覧</span>
+      </div>
+      <div class="nav-item" onclick="showPage('analytics', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        Analytics <span style="font-size:10px;color:var(--text3);margin-left:auto;">分析レポート</span>
+      </div>
+    </div>
+    <div class="sidebar-section" style="margin-top:8px;">
+      <div class="sidebar-label">Account</div>
+      <div class="nav-item" onclick="showPage('accounts', this)">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        Accounts <span style="font-size:10px;color:var(--text3);margin-left:auto;">アカウント</span>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="footer-links">
+        <span class="footer-link" onclick="openModal('modal-privacy')">Privacy Policy</span>
+        <span class="footer-link" onclick="openModal('modal-terms')">Terms of Use</span>
+        <span class="footer-link" onclick="openModal('modal-privacy')" style="color:var(--text3);">v1.4.2</span>
+      </div>
+      <div class="user-row" onclick="doLogout()">
+        <div class="user-avatar" id="user-avatar">D</div>
+        <div>
+          <div class="user-name" id="user-name">Demo User</div>
+          <div class="user-plan">Pro Plan · ログアウト</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- POST MANAGER -->
+    <div class="page active" id="page-posts">
+      <div class="topbar">
+        <div>
+          <div class="topbar-title">Post Manager <span style="font-size:11px;color:var(--text3);font-weight:400;">投稿管理</span></div>
+          <div class="topbar-sub">TikTok動画の管理・投稿・予約スケジュール &nbsp;<span style="display:inline-flex;align-items:center;gap:4px;background:#0a2a1a;border:1px solid rgba(34,197,94,0.4);color:#22c55e;font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;"><span style="width:5px;height:5px;border-radius:50%;background:#22c55e;display:inline-block;"></span>Connected to TikTok API</span></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-sm btn-ghost" onclick="addDraftVideo()">+ 動画を追加</button>
+          <button class="btn-sm btn-accent" onclick="postAllDrafts()">今すぐ全投稿 / Post All</button>
+        </div>
+      </div>
+      <div style="padding:28px;">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Videos</div>
+            <div class="stat-value" id="stat-total">—</div>
+            <div class="stat-delta">全動画数</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Posted <span style="font-size:9px;">投稿済</span></div>
+            <div class="stat-value" style="color:var(--green)" id="stat-posted">—</div>
+            <div class="stat-delta">投稿完了</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Scheduled <span style="font-size:9px;">予約済</span></div>
+            <div class="stat-value" style="color:var(--amber)" id="stat-scheduled">—</div>
+            <div class="stat-delta">予約投稿待ち</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Drafts <span style="font-size:9px;">下書き</span></div>
+            <div class="stat-value" id="stat-draft">—</div>
+            <div class="stat-delta">下書き保存中</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <div>
+              <div class="section-title">動画一覧 / Video List</div>
+              <div class="section-sub">ステータス管理・投稿操作</div>
+            </div>
+          </div>
+          <div class="filter-row">
+            <button class="filter-btn active" onclick="filterVideos('all', this)">すべて / All</button>
+            <button class="filter-btn" onclick="filterVideos('draft', this)">下書き / Draft</button>
+            <button class="filter-btn" onclick="filterVideos('scheduled', this)">予約済 / Scheduled</button>
+            <button class="filter-btn" onclick="filterVideos('posted', this)">投稿済 / Posted</button>
+            <input class="search-input" placeholder="タイトルで検索..." oninput="searchVideos(this.value)">
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>タイトル / Title</th>
+                <th>ステータス / Status</th>
+                <th>予約日時 / Schedule</th>
+                <th>再生数 / Views</th>
+                <th>操作 / Actions</th>
+              </tr>
+            </thead>
+            <tbody id="video-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="section">
+          <div class="section-header">
+            <div class="section-title">ログ / Activity Log</div>
+          </div>
+          <div class="log-list" id="log-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE -->
+    <div class="page" id="page-schedule">
+      <div class="topbar">
+        <div>
+          <div class="topbar-title">Schedule <span style="font-size:11px;color:var(--text3);font-weight:400;">予約一覧</span></div>
+          <div class="topbar-sub">予約済み投稿のスケジュール確認</div>
+        </div>
+      </div>
+      <div style="padding:28px;">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-title">スケジュール一覧 / Upcoming Posts</div>
+          </div>
+          <div class="schedule-list" id="schedule-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="page" id="page-analytics">
+      <div class="topbar">
+        <div>
+          <div class="topbar-title">Analytics <span style="font-size:11px;color:var(--text3);font-weight:400;">分析レポート</span></div>
+          <div class="topbar-sub">再生数・いいね・エンゲージメント分析</div>
+        </div>
+        <div class="topbar-actions">
+          <select class="btn-sm btn-ghost" style="cursor:pointer;" onchange="renderAnalytics()">
+            <option>直近7日間</option>
+            <option>直近30日間</option>
+            <option>全期間</option>
+          </select>
+        </div>
+      </div>
+      <div style="padding:28px;">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Views</div>
+            <div class="stat-value" id="a-views">—</div>
+            <div class="stat-delta" id="a-views-d">▲ 12.4%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Likes</div>
+            <div class="stat-value" id="a-likes">—</div>
+            <div class="stat-delta">▲ 8.1%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg. Watch Time</div>
+            <div class="stat-value" id="a-watch">—</div>
+            <div class="stat-delta">▲ 2.3%</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Followers</div>
+            <div class="stat-value" id="a-followers">—</div>
+            <div class="stat-delta">▲ 156 今週</div>
+          </div>
+        </div>
+        <div class="analytics-grid">
+          <div class="section">
+            <div class="section-header"><div class="section-title">再生数推移 / Views Trend</div></div>
+            <div style="padding:16px 20px;">
+              <div class="bar-chart" id="bar-chart"></div>
+              <div style="display:flex;gap:6px;margin-top:8px;" id="bar-labels"></div>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-header"><div class="section-title">動画別パフォーマンス / Per Video</div></div>
+            <div class="analytics-table">
+              <table>
+                <thead><tr><th>タイトル</th><th>Views</th><th>Likes</th><th>前週比</th></tr></thead>
+                <tbody id="analytics-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNTS -->
+    <div class="page" id="page-accounts">
+      <div class="topbar">
+        <div>
+          <div class="topbar-title">Accounts <span style="font-size:11px;color:var(--text3);font-weight:400;">アカウント管理</span></div>
+          <div class="topbar-sub">投稿先TikTokアカウントの切り替え</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-sm btn-accent" onclick="openOAuth()">+ TikTokアカウントを連携</button>
+        </div>
+      </div>
+      <div style="padding:28px;">
+        <div class="account-grid" id="account-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Schedule Post -->
+<div class="modal-overlay" id="modal-schedule">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-schedule')">×</button>
+    <div class="modal-title">予約投稿 / Schedule Post</div>
+    <div class="modal-sub">指定日時にTikTok Content Posting APIで自動アップロードします</div>
+    <div class="modal-preview" id="modal-schedule-preview"></div>
+    <div class="form-group">
+      <label class="form-label">投稿日時 / Date & Time</label>
+      <input class="datetime-input" type="datetime-local" id="schedule-datetime">
+    </div>
+    <div class="form-group">
+      <label class="form-label">キャプション / Caption</label>
+      <textarea class="form-input" id="schedule-caption" rows="3" placeholder="投稿に使うキャプションを入力..."></textarea>
+    </div>
+    <div class="toggle-row" style="margin-bottom:4px;">
+      <div>
+        <div class="toggle-label">AI生成ラベル <span class="ai-label-badge">AI Generated</span></div>
+        <div class="toggle-sub">TikTokのAIコンテンツポリシーに準拠（推奨）</div>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="ai-label-toggle-sched" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sm btn-ghost" onclick="closeModal('modal-schedule')">キャンセル</button>
+      <button class="btn-sm btn-accent" onclick="confirmSchedule()">予約する / Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Privacy Policy -->
+<div class="modal-overlay" id="modal-privacy">
+  <div class="modal" style="width:560px;max-height:80vh;overflow-y:auto;">
+    <button class="modal-close" onclick="closeModal('modal-privacy')">×</button>
+    <div class="modal-title">Privacy Policy / プライバシーポリシー</div>
+    <div class="modal-sub">Last updated: March 2026</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.8;display:flex;flex-direction:column;gap:16px;">
+      <div><div style="font-weight:600;color:var(--text);margin-bottom:4px;">1. Data We Collect / 収集するデータ</div>ClipFlow collects your TikTok account identifiers, video metadata (titles, captions, post times), and usage analytics within the app. We do not store raw video files on our servers — videos are uploaded directly to TikTok via the Content Posting API.</div>
+      <div><div style="font-weight:600;color:var(--text);margin-bottom:4px;">2. How We Use Your Data / データの利用目的</div>Collected data is used solely to provide scheduling, analytics, and account management features. We do not sell or share your data with third parties except as required by TikTok's API policies.</div>
+      <div><div style="font-weight:600;color:var(--text);margin-bottom:4px;">3. TikTok API Compliance / TikTok APIポリシー準拠</div>ClipFlow operates under TikTok's Developer Terms of Service. All API calls are made with explicit user authorization via OAuth 2.0. AI-generated content is labeled in accordance with TikTok's content labeling requirements.</div>
+      <div><div style="font-weight:600;color:var(--text);margin-bottom:4px;">4. Data Retention / データ保持</div>Account tokens are encrypted and stored for the duration of your subscription. You may revoke access at any time from your TikTok account settings or by disconnecting within ClipFlow.</div>
+      <div><div style="font-weight:600;color:var(--text);margin-bottom:4px;">5. Contact / お問い合わせ</div>For privacy-related inquiries: <span style="color:var(--accent2);">privacy@clipflow.app</span></div>
+    </div>
+    <div class="modal-footer"><button class="btn-sm btn-accent" onclick="closeModal('modal-privacy')">閉じる / Close</button></div>
+  </div>
+</div>
+
+<!-- MODAL: Terms of Use -->
+<div class="modal-overlay" id="modal-terms">
+  <div class="modal" style="width:560px;max-height:80vh;overflow-y:auto;">
+    <button class="modal-close" onclick="closeModal('modal-terms')">×</button>
+    <div class="modal-title">Terms of Use / 利用規約</div>
+    <div class="modal-sub">Last updated: March 2026</div>
+    <div style="font-size:13px;color:var(--text2);line-height:1.8;display:flex;flex-direction:column;gap:16px;">
+      <div><div style="font-weight:600;color:var(--text);margin-bottom:4px;">1. Acceptance of Terms / 規約への同意</div>By using ClipFlow, you agree to these Terms of Use and our Privacy Policy. ClipFlow is a third-party tool and is not affiliated with TikTok or ByteDance Ltd.</div>
+      <div><div style="font-weight:600;color:var(--text);margin-bottom:4px;">2. Permitted Use / 利用範囲</div>ClipFlow may be used for personal or commercial content management. You must comply with TikTok's Community Guidelines and Terms of Service when publishing content through this platform.</div>
+      <div><div style="font-weight:600;color:var(--text);margin-bottom:4px;">3. AI-Generated Content / AI生成コンテンツ</div>Users are responsible for labeling AI-generated content as required by TikTok's policies. ClipFlow provides an AI label toggle to assist with compliance, but final responsibility rests with the creator.</div>
+      <div><div style="font-weight:600;color:var(--text);margin-bottom:4px;">4. Prohibited Use / 禁止事項</div>You may not use ClipFlow to post spam, coordinated inauthentic behavior, or content that violates TikTok's policies. Automated mass-posting without creator review is prohibited.</div>
+      <div><div style="font-weight:600;color:var(--text);margin-bottom:4px;">5. Limitation of Liability / 免責事項</div>ClipFlow is provided "as is." We are not liable for content removed by TikTok, API quota changes, or account restrictions resulting from policy violations by the user.</div>
+      <div><div style="font-weight:600;color:var(--text);margin-bottom:4px;">6. Contact / お問い合わせ</div><span style="color:var(--accent2);">support@clipflow.app</span></div>
+    </div>
+    <div class="modal-footer"><button class="btn-sm btn-accent" onclick="closeModal('modal-terms')">閉じる / Close</button></div>
+  </div>
+</div>
+
+<!-- MODAL: Post Now -->
+<div class="modal-overlay" id="modal-postnow">
+  <div class="modal" style="width:540px;">
+    <button class="modal-close" onclick="closeModal('modal-postnow')">×</button>
+    <div class="modal-title">今すぐ投稿 / Post Now</div>
+    <div class="modal-sub">TikTokへ動画をアップロードします（TikTok Content Posting API 経由）</div>
+
+    <div style="display:flex;gap:20px;align-items:flex-start;">
+      <!-- Video Preview -->
+      <div style="flex-shrink:0;">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:8px;text-align:center;">プレビュー / Preview</div>
+        <div class="video-preview-wrap" id="postnow-preview-wrap">
+          <div id="postnow-bg" style="width:100%;height:100%;background:linear-gradient(160deg,#1a1a2e,#16213e,#0f3460);position:absolute;inset:0;"></div>
+          <div class="video-preview-overlay">
+            <div class="video-preview-subtitle" id="postnow-subtitle">なぜ空は青いのか？</div>
+            <div class="video-preview-caption" id="postnow-cap-preview"></div>
+            <div class="video-preview-ui">
+              <div class="video-preview-account">
+                <div class="video-preview-dot"></div>
+                <span id="postnow-acct">@nazelabo</span>
+              </div>
+              <div class="video-preview-actions">
+                <div class="preview-action-btn"><div class="preview-action-icon">♥</div><span>1.2k</span></div>
+                <div class="preview-action-btn"><div class="preview-action-icon">💬</div><span>48</span></div>
+                <div class="preview-action-btn"><div class="preview-action-icon">↗</div><span>Share</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-play-btn" id="postnow-play" onclick="togglePreviewPlay()">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side -->
+      <div style="flex:1;min-width:0;">
+        <div class="modal-preview" id="modal-postnow-preview" style="margin-bottom:12px;"></div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">キャプション編集 / Edit Caption</label>
+          <textarea class="form-input" id="postnow-caption" rows="3" oninput="updatePreviewCaption(this.value)"></textarea>
+        </div>
+
+        <!-- AI Generated Label Toggle -->
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-label">AI生成ラベル <span class="ai-label-badge">AI Generated</span></div>
+            <div class="toggle-sub">TikTokのAIコンテンツポリシーに準拠（推奨）</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="ai-label-toggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div style="font-size:11px;color:var(--text3);line-height:1.6;">
+          AI生成ラベルを有効にすると、TikTok側でコンテンツに自動タグが付与されます。<br>
+          <span style="color:var(--accent2);cursor:pointer;" onclick="openModal('modal-privacy')">コンテンツポリシーを確認</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-sm btn-ghost" onclick="closeModal('modal-postnow')">キャンセル</button>
+      <button class="btn-sm btn-green" onclick="confirmPostNow()">投稿する / Post</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Edit -->
+<div class="modal-overlay" id="modal-edit">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-edit')">×</button>
+    <div class="modal-title">編集 / Edit Video</div>
+    <div class="modal-sub">タイトルとキャプションを編集</div>
+    <div class="form-group">
+      <label class="form-label">タイトル / Title</label>
+      <input class="form-input" id="edit-title">
+    </div>
+    <div class="form-group">
+      <label class="form-label">キャプション / Caption</label>
+      <textarea class="form-input" id="edit-caption" rows="3"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sm btn-ghost" onclick="closeModal('modal-edit')">キャンセル</button>
+      <button class="btn-sm btn-accent" onclick="confirmEdit()">保存 / Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Retry -->
+<div class="modal-overlay" id="modal-retry">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-retry')">×</button>
+    <div class="modal-title">投稿リトライ / Retry Post</div>
+    <div class="modal-sub">投稿に失敗しました。再試行しますか？</div>
+    <div class="modal-preview" id="modal-retry-preview"></div>
+    <div class="modal-footer">
+      <button class="btn-sm btn-ghost" onclick="closeModal('modal-retry')">キャンセル</button>
+      <button class="btn-sm btn-red" onclick="confirmRetry()">リトライ / Retry</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: OAuth TikTok -->
+<div class="modal-overlay" id="modal-oauth">
+  <div class="modal" style="width:520px;">
+    <button class="modal-close" onclick="closeModal('modal-oauth')">×</button>
+    <div class="modal-title">TikTokアカウント連携 / Connect TikTok</div>
+    <div class="modal-sub" style="margin-bottom:20px;">OAuth 2.0 認証フロー（PKCE）</div>
+
+    <div class="oauth-steps" id="oauth-steps">
+      <div class="oauth-step active" id="ostep-1"><div class="oauth-step-dot">1</div><div class="oauth-step-label">認証リクエスト</div></div>
+      <div class="oauth-step" id="ostep-2"><div class="oauth-step-dot">2</div><div class="oauth-step-label">権限許可</div></div>
+      <div class="oauth-step" id="ostep-3"><div class="oauth-step-dot">3</div><div class="oauth-step-label">トークン取得</div></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="oauth-screen active" id="oauth-s1">
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:16px;">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:8px;font-family:'DM Mono',monospace;">GET /oauth/authorize</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;line-height:1.9;color:var(--text2);">
+          <span style="color:#7b8fff;">client_id</span>=<span style="color:#86efac;">aw_clipflow_prod_7f3k</span><br>
+          <span style="color:#7b8fff;">redirect_uri</span>=<span style="color:#86efac;">https://clipflow.app/callback</span><br>
+          <span style="color:#7b8fff;">scope</span>=<span style="color:#86efac;">video.upload,video.list,user.info.basic</span><br>
+          <span style="color:#7b8fff;">response_type</span>=<span style="color:#86efac;">code</span><br>
+          <span style="color:#7b8fff;">code_challenge_method</span>=<span style="color:#86efac;">S256</span>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:16px;">TikTokの認証ページへリダイレクトします。ブラウザでTikTokにログインして権限を許可してください。</div>
+      <div class="modal-footer" style="margin-top:0;">
+        <button class="btn-sm btn-ghost" onclick="closeModal('modal-oauth')">キャンセル</button>
+        <button class="btn-sm" style="background:#000;color:white;display:flex;align-items:center;gap:8px;" onclick="oauthStep2()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.54V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+          TikTokで認証する
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="oauth-screen" id="oauth-s2">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <div style="width:36px;height:36px;background:#000;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.54V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;">ClipFlow がアクセスを求めています</div>
+          <div style="font-size:11px;color:var(--text3);">clipflow.app · TikTok for Developers</div>
+        </div>
+      </div>
+      <div class="tiktok-perm-box">
+        <div class="tiktok-perm-item">
+          <div class="perm-check">✓</div>
+          <div class="perm-info"><div class="perm-name">video.upload</div><div class="perm-desc">動画のアップロードと投稿</div></div>
+        </div>
+        <div class="tiktok-perm-item">
+          <div class="perm-check">✓</div>
+          <div class="perm-info"><div class="perm-name">video.list</div><div class="perm-desc">投稿済み動画の一覧取得</div></div>
+        </div>
+        <div class="tiktok-perm-item">
+          <div class="perm-check">✓</div>
+          <div class="perm-info"><div class="perm-name">user.info.basic</div><div class="perm-desc">アカウント名・フォロワー数の取得</div></div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:16px;">許可することで ClipFlow はあなたのTikTokアカウントを代理操作できます。</div>
+      <div class="modal-footer" style="margin-top:0;">
+        <button class="btn-sm btn-ghost" onclick="oauthStep1()">戻る</button>
+        <button class="btn-sm btn-green" onclick="oauthStep3()">許可する / Authorize</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="oauth-screen" id="oauth-s3">
+      <div class="oauth-success-icon">✓</div>
+      <div style="text-align:center;margin-bottom:16px;">
+        <div style="font-size:15px;font-weight:600;margin-bottom:4px;">連携完了 / Connected</div>
+        <div style="font-size:12px;color:var(--text2);">アクセストークンを取得しました</div>
+      </div>
+      <div class="oauth-token-box" id="oauth-token-display"></div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:16px;">access_token はサーバーサイドで暗号化保存されます。有効期限: 24時間（refresh_token: 365日）</div>
+      <div class="modal-footer" style="margin-top:0;">
+        <button class="btn-sm btn-accent" onclick="oauthFinish()">完了 / Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+const USERS = { 'demo@clipflow.app': 'demo1234', 'admin@clipflow.app': 'admin123' };
+let currentUser = null;
+let activeVideoId = null;
+let currentFilter = 'all';
+let currentSearch = '';
+
+const COLORS = ['#5b6ef5','#22c55e','#f59e0b','#ef4444','#3b82f6','#a78bfa','#ec4899'];
+const THUMBS = [
+  'https://images.unsplash.com/photo-1532094349884-543559c6c9a4?w=120&h=80&fit=crop',
+  'https://images.unsplash.com/photo-1564053489984-317bbd824340?w=120&h=80&fit=crop',
+  'https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=120&h=80&fit=crop',
+  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=80&fit=crop',
+  'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=120&h=80&fit=crop',
+  'https://images.unsplash.com/photo-1563281577-a7be47e20db9?w=120&h=80&fit=crop',
+  'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=120&h=80&fit=crop',
+];
+
+let videos = [
+  { id:1, title:'なぜ空は青い？ Why Is the Sky Blue?', caption:'#science #なぜ #sky #shorts', status:'posted', scheduledAt:'2025-04-24 12:00', views:18420, likes:1203, thumb:THUMBS[0] },
+  { id:2, title:'なぜ虹は7色？ Why Does a Rainbow Have 7 Colors?', caption:'#rainbow #光 #shorts', status:'posted', scheduledAt:'2025-04-23 10:00', views:22100, likes:1540, thumb:THUMBS[1] },
+  { id:3, title:'なぜ猫はあくびをする？ Why Do Cats Yawn?', caption:'#cat #ねこ #science', status:'scheduled', scheduledAt:'2025-04-25 18:00', views:0, likes:0, thumb:THUMBS[2] },
+  { id:4, title:'なぜ地球は丸い？ Why Is Earth Round?', caption:'#earth #宇宙 #shorts', status:'scheduled', scheduledAt:'2025-04-26 09:00', views:0, likes:0, thumb:THUMBS[3] },
+  { id:5, title:'なぜ水は透明？ Why Is Water Transparent?', caption:'#water #科学 #shorts', status:'draft', scheduledAt:'', views:0, likes:0, thumb:THUMBS[4] },
+  { id:6, title:'なぜ海は塩辛い？ Why Is the Sea Salty?', caption:'#ocean #海 #science', status:'draft', scheduledAt:'', views:0, likes:0, thumb:THUMBS[5] },
+  { id:7, title:'なぜ雪は白い？ Why Is Snow White?', caption:'#snow #雪 #shorts', status:'failed', scheduledAt:'2025-04-22 14:00', views:0, likes:0, thumb:THUMBS[6] },
+];
+
+let logs = [
+  { type:'success', msg:'投稿成功: なぜ虹は7色？ (4月23日 10:00)', time:'10:01' },
+  { type:'success', msg:'投稿成功: なぜ空は青い？ (4月24日 12:00)', time:'12:01' },
+  { type:'info', msg:'予約設定: なぜ猫はあくびをする？ → 4月25日 18:00', time:'11:32' },
+  { type:'info', msg:'予約設定: なぜ地球は丸い？ → 4月26日 09:00', time:'11:33' },
+  { type:'warn', msg:'投稿失敗: なぜ雪は白い？ — ネットワークエラー', time:'14:03' },
+  { type:'info', msg:'下書き追加: なぜ水は透明？', time:'09:10' },
+  { type:'info', msg:'下書き追加: なぜ海は塩辛い？', time:'09:11' },
+];
+
+const accounts = [
+  { id:1, name:'なぜラボ', handle:'@nazelabo', followers:'4,832', color:'#5b6ef5', init:'な', selected:true },
+  { id:2, name:'なにラボ', handle:'@nanilabo', followers:'2,109', color:'#22c55e', init:'に', selected:false },
+  { id:3, name:'もしラボ', handle:'@moshilabo', followers:'1,347', color:'#f59e0b', init:'も', selected:false },
+  { id:4, name:'Test Channel', handle:'@testchannel', followers:'218', color:'#9898b0', init:'T', selected:false },
+];
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-error');
+  if (USERS[email] && USERS[email] === pass) {
+    err.style.display = 'none';
+    currentUser = email;
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    const name = email.split('@')[0];
+    document.getElementById('user-name').textContent = name.charAt(0).toUpperCase() + name.slice(1);
+    document.getElementById('user-avatar').textContent = name.charAt(0).toUpperCase();
+    loadState();
+    renderAll();
+    toast('ログイン成功 / Signed in successfully', 'success');
+  } else {
+    err.style.display = 'block';
+    setTimeout(() => err.style.display = 'none', 3000);
+  }
+}
+
+document.getElementById('login-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+document.getElementById('login-email').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+function doLogout() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  toast('ログアウトしました', 'info');
+}
+
+const STORAGE_KEY_VIDEOS = 'clipflow_videos';
+const STORAGE_KEY_LOGS = 'clipflow_logs';
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY_VIDEOS, JSON.stringify(videos));
+    localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(logs));
+  } catch(e) {}
+}
+
+function loadState() {
+  try {
+    const v = localStorage.getItem(STORAGE_KEY_VIDEOS);
+    const l = localStorage.getItem(STORAGE_KEY_LOGS);
+    if (v) videos = JSON.parse(v);
+    if (l) logs = JSON.parse(l);
+  } catch(e) {}
+}
+
+function showPage(name, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  if (el) el.classList.add('active');
+  if (name === 'analytics') renderAnalytics();
+  if (name === 'schedule') renderSchedule();
+  if (name === 'accounts') renderAccounts();
+}
+
+function renderAll() { renderStats(); renderTable(); renderLogs(); saveState(); }
+
+function renderStats() {
+  document.getElementById('stat-total').textContent = videos.length;
+  document.getElementById('stat-posted').textContent = videos.filter(v => v.status === 'posted').length;
+  document.getElementById('stat-scheduled').textContent = videos.filter(v => v.status === 'scheduled').length;
+  document.getElementById('stat-draft').textContent = videos.filter(v => v.status === 'draft').length;
+}
+
+function badgeHTML(status) {
+  const map = { draft:'badge-draft', scheduled:'badge-scheduled', posted:'badge-posted', failed:'badge-failed' };
+  const labels = { draft:'下書き / Draft', scheduled:'予約済 / Scheduled', posted:'投稿済 / Posted', failed:'失敗 / Failed' };
+  return `<span class="badge ${map[status]}">${labels[status]||status}</span>`;
+}
+
+function renderTable() {
+  const tbody = document.getElementById('video-table-body');
+  let filtered = videos.filter(v => {
+    if (currentFilter !== 'all' && v.status !== currentFilter) return false;
+    if (currentSearch && !v.title.toLowerCase().includes(currentSearch.toLowerCase())) return false;
+    return true;
+  });
+  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><p>該当する動画がありません</p></div></td></tr>'; return; }
+  tbody.innerHTML = filtered.map(v => `
+    <tr>
+      <td>
+        <div class="video-title-cell">
+          <img class="thumb" src="${v.thumb}" onerror="this.style.display='none'" alt="">
+          <div>
+            <div class="video-info-title">${v.title}</div>
+            <div class="video-info-cap">${v.caption}</div>
+          </div>
+        </div>
+      </td>
+      <td>${badgeHTML(v.status)}</td>
+      <td style="font-size:12px;color:var(--text2);font-family:'DM Mono',monospace;">${v.scheduledAt || '—'}</td>
+      <td style="font-size:13px;">${v.views ? v.views.toLocaleString() : '—'}</td>
+      <td><div class="action-group">${actionsHTML(v)}</div></td>
+    </tr>
+  `).join('');
+}
+
+function actionsHTML(v) {
+  if (v.status === 'draft') return `
+    <button class="btn-sm btn-accent" onclick="openPostNow(${v.id})">今すぐ投稿</button>
+    <button class="btn-sm btn-ghost" onclick="openSchedule(${v.id})">予約投稿</button>
+    <button class="btn-sm btn-ghost" onclick="openEdit(${v.id})">編集</button>
+  `;
+  if (v.status === 'scheduled') return `
+    <button class="btn-sm btn-amber" onclick="openSchedule(${v.id})">日時変更</button>
+    <button class="btn-sm btn-ghost" onclick="cancelSchedule(${v.id})">取消</button>
+  `;
+  if (v.status === 'posted') return `<span style="color:var(--green);font-size:18px;">✓</span>`;
+  if (v.status === 'failed') return `<button class="btn-sm btn-red" onclick="openRetry(${v.id})">リトライ</button>`;
+  return '';
+}
+
+function renderLogs() {
+  const el = document.getElementById('log-list');
+  const reversed = [...logs].reverse();
+  el.innerHTML = reversed.map((l, i) => {
+    const idx = 'lg_' + i;
+    return `<div class="log-item" style="flex-direction:column;align-items:stretch;gap:4px;">
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <div class="log-dot ${l.type}" style="margin-top:4px;"></div>
+        <span style="flex:1;font-size:12px;color:var(--text2);">${l.msg}${l.jsonHtml ? ` <span class="log-json-toggle" onclick="document.getElementById('${idx}').classList.toggle('open')">{ } API response</span>` : ''}</span>
+        <span class="log-time">${l.time}</span>
+      </div>
+      ${l.jsonHtml ? `<div class="log-json-block" id="${idx}">${l.jsonHtml}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function filterVideos(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable();
+}
+
+function searchVideos(q) { currentSearch = q; renderTable(); }
+
+function openSchedule(id) {
+  activeVideoId = id;
+  const v = videos.find(x => x.id === id);
+  document.getElementById('modal-schedule-preview').innerHTML = previewHTML(v);
+  const now = new Date(); now.setHours(now.getHours() + 1); now.setMinutes(0);
+  document.getElementById('schedule-datetime').value = now.toISOString().slice(0, 16);
+  document.getElementById('schedule-caption').value = v.caption;
+  openModal('modal-schedule');
+}
+
+function confirmSchedule() {
+  const v = videos.find(x => x.id === activeVideoId);
+  const dt = document.getElementById('schedule-datetime').value;
+  const cap = document.getElementById('schedule-caption').value;
+  if (!dt) { toast('日時を選択してください', 'warn'); return; }
+  const d = new Date(dt);
+  const fmt = `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  v.status = 'scheduled';
+  v.scheduledAt = fmt;
+  v.caption = cap;
+  addLog('info', `予約設定: ${v.title} → ${fmt}`, now());
+  renderAll();
+  renderSchedule();
+  closeModal('modal-schedule');
+  toast(`予約完了: ${fmt}`, 'success');
+}
+
+function cancelSchedule(id) {
+  const v = videos.find(x => x.id === id);
+  v.status = 'draft'; v.scheduledAt = '';
+  addLog('warn', `予約取消: ${v.title}`, now());
+  renderAll(); renderSchedule();
+  toast('予約を取り消しました', 'warn');
+}
+
+let previewPlaying = false;
+let subtitleTimer = null;
+
+const SUBTITLES = [
+  'なぜ空は青いのか？', '光の散乱が原因！', 'レイリー散乱とは？',
+  '波長が短い青が散乱', 'だから空が青く見える！'
+];
+let subtitleIdx = 0;
+
+function startSubtitleCycle() {
+  clearInterval(subtitleTimer);
+  subtitleIdx = 0;
+  const el = document.getElementById('postnow-subtitle');
+  if (!el) return;
+  el.textContent = SUBTITLES[0];
+  subtitleTimer = setInterval(() => {
+    subtitleIdx = (subtitleIdx + 1) % SUBTITLES.length;
+    if (el) el.textContent = SUBTITLES[subtitleIdx];
+  }, 1800);
+}
+
+function stopSubtitleCycle() {
+  clearInterval(subtitleTimer);
+}
+
+function togglePreviewPlay() {
+  const wrap = document.getElementById('postnow-preview-wrap');
+  const btn = document.getElementById('postnow-play');
+  previewPlaying = !previewPlaying;
+  if (previewPlaying) {
+    wrap.classList.add('preview-playing');
+    startSubtitleCycle();
+  } else {
+    wrap.classList.remove('preview-playing');
+    stopSubtitleCycle();
+  }
+}
+
+function updatePreviewCaption(val) {
+  const el = document.getElementById('postnow-cap-preview');
+  if (el) el.textContent = val.slice(0, 60);
+}
+
+const BG_GRADIENTS = [
+  'linear-gradient(160deg,#1a1a2e,#16213e,#0f3460)',
+  'linear-gradient(160deg,#0d1b2a,#1b4332,#081c15)',
+  'linear-gradient(160deg,#2d1b69,#11998e,#1a1a2e)',
+  'linear-gradient(160deg,#1c1c1c,#3a1c71,#d76d77)',
+  'linear-gradient(160deg,#0a0a0a,#1a472a,#2d6a4f)',
+];
+
+function openPostNow(id) {
+  activeVideoId = id;
+  const v = videos.find(x => x.id === id);
+  document.getElementById('modal-postnow-preview').innerHTML = previewHTML(v);
+  document.getElementById('postnow-caption').value = v.caption;
+  document.getElementById('postnow-cap-preview').textContent = v.caption.slice(0, 60);
+  const bg = document.getElementById('postnow-bg');
+  if (bg) bg.style.background = BG_GRADIENTS[id % BG_GRADIENTS.length];
+  const acct = accounts.find(a => a.selected);
+  const acctEl = document.getElementById('postnow-acct');
+  if (acctEl && acct) acctEl.textContent = acct.handle;
+  previewPlaying = false;
+  document.getElementById('postnow-preview-wrap').classList.remove('preview-playing');
+  stopSubtitleCycle();
+  const subEl = document.getElementById('postnow-subtitle');
+  if (subEl) subEl.textContent = SUBTITLES[0];
+  openModal('modal-postnow');
+}
+
+function genVideoId() {
+  return '7' + Array.from({length:18}, () => Math.floor(Math.random()*10)).join('');
+}
+
+function formatJson(obj) {
+  return JSON.stringify(obj, null, 2)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"([^"]+)":/g, '<span class="json-key">"$1"</span>:')
+    .replace(/: "([^"]+)"/g, ': <span class="json-str">"$1"</span>')
+    .replace(/: (-?\d+)/g, ': <span class="json-num">$1</span>')
+    .replace(/: (true|false)/g, ': <span class="json-bool">$1</span>');
+}
+
+function confirmPostNow() {
+  const v = videos.find(x => x.id === activeVideoId);
+  v.caption = document.getElementById('postnow-caption').value;
+  closeModal('modal-postnow');
+  toast('投稿中... / Posting...', 'info');
+  setTimeout(() => {
+    v.status = 'posted';
+    const d = new Date();
+    v.scheduledAt = `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    v.views = Math.floor(Math.random() * 500) + 50;
+    v.likes = Math.floor(v.views * 0.06);
+    const vid = genVideoId();
+    v.tiktokId = vid;
+    v.tiktokUrl = `https://www.tiktok.com/@nazelabo/video/${vid}`;
+    const apiResp = {
+      data: { video_id: vid, share_url: v.tiktokUrl, status: 'SUCCESS', create_time: Math.floor(d.getTime()/1000) },
+      error: { code: 'ok', message: '', log_id: 'tt_' + Math.random().toString(36).slice(2,10) }
+    };
+    const logEntry = {
+      type: 'success',
+      msg: `投稿成功: ${v.title}`,
+      time: now(),
+      jsonHtml: formatJson(apiResp)
+    };
+    logs.push(logEntry);
+    renderLogs();
+    saveState();
+    renderAll();
+    toast('投稿しました！ / Posted successfully', 'success');
+  }, 1600);
+}
+
+function postAllDrafts() {
+  const drafts = videos.filter(v => v.status === 'draft');
+  if (!drafts.length) { toast('下書きがありません', 'warn'); return; }
+  toast(`${drafts.length}件を投稿中...`, 'info');
+  drafts.forEach((v, i) => setTimeout(() => {
+    v.status = 'posted';
+    const d = new Date();
+    v.scheduledAt = `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    v.views = Math.floor(Math.random() * 500) + 50;
+    v.likes = Math.floor(v.views * 0.06);
+    addLog('success', `投稿成功: ${v.title}`, now());
+    renderAll();
+    if (i === drafts.length - 1) toast('全件投稿完了！', 'success');
+  }, (i + 1) * 1200));
+}
+
+function openEdit(id) {
+  activeVideoId = id;
+  const v = videos.find(x => x.id === id);
+  document.getElementById('edit-title').value = v.title;
+  document.getElementById('edit-caption').value = v.caption;
+  openModal('modal-edit');
+}
+
+function confirmEdit() {
+  const v = videos.find(x => x.id === activeVideoId);
+  v.title = document.getElementById('edit-title').value;
+  v.caption = document.getElementById('edit-caption').value;
+  addLog('info', `編集保存: ${v.title}`, now());
+  renderAll();
+  closeModal('modal-edit');
+  toast('保存しました / Saved', 'success');
+}
+
+function openRetry(id) {
+  activeVideoId = id;
+  const v = videos.find(x => x.id === id);
+  document.getElementById('modal-retry-preview').innerHTML = previewHTML(v);
+  openModal('modal-retry');
+}
+
+function confirmRetry() {
+  closeModal('modal-retry');
+  toast('リトライ中...', 'info');
+  setTimeout(() => {
+    const v = videos.find(x => x.id === activeVideoId);
+    const ok = Math.random() > 0.3;
+    if (ok) {
+      v.status = 'posted';
+      const d = new Date();
+      v.scheduledAt = `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      v.views = Math.floor(Math.random() * 300) + 20;
+      v.likes = Math.floor(v.views * 0.05);
+      const vid = genVideoId();
+      v.tiktokId = vid;
+      v.tiktokUrl = `https://www.tiktok.com/@nazelabo/video/${vid}`;
+      const apiResp = {
+        data: { video_id: vid, share_url: v.tiktokUrl, status: 'SUCCESS', create_time: Math.floor(d.getTime()/1000) },
+        error: { code: 'ok', message: '', log_id: 'tt_' + Math.random().toString(36).slice(2,10) }
+      };
+      logs.push({ type:'success', msg:`リトライ成功: ${v.title}`, time:now(), jsonHtml: formatJson(apiResp) });
+      renderLogs(); saveState();
+      toast('投稿成功！ / Retry successful', 'success');
+    } else {
+      const errResp = {
+        data: {},
+        error: { code: 'internal_error', message: 'An internal error has occurred', log_id: 'tt_' + Math.random().toString(36).slice(2,10) }
+      };
+      logs.push({ type:'error', msg:`リトライ失敗: ${v.title}`, time:now(), jsonHtml: formatJson(errResp) });
+      renderLogs(); saveState();
+      toast('再度失敗しました。しばらく後に再試行してください', 'error');
+    }
+    renderAll();
+  }, 2000);
+}
+
+function addDraftVideo() {
+  const titles = ['なぜ月は光る？','なぜ鳥は飛べる？','なぜ火は熱い？','なぜ音は聞こえる？','なぜ星はまたたく？'];
+  const t = titles[Math.floor(Math.random() * titles.length)];
+  const id = Math.max(...videos.map(v => v.id)) + 1;
+  videos.push({ id, title: t + ' Why?', caption: '#science #なぜ #shorts', status: 'draft', scheduledAt: '', views: 0, likes: 0, thumb: THUMBS[id % THUMBS.length] });
+  addLog('info', `下書き追加: ${t}`, now());
+  renderAll();
+  toast('動画を追加しました / Video added', 'success');
+}
+
+function renderSchedule() {
+  const el = document.getElementById('schedule-list');
+  const sched = videos.filter(v => v.status === 'scheduled').sort((a, b) => a.scheduledAt.localeCompare(b.scheduledAt));
+  if (!sched.length) { el.innerHTML = '<div class="empty-state"><p>予約済みの投稿はありません</p></div>'; return; }
+  el.innerHTML = sched.map(v => `
+    <div class="schedule-item">
+      <div class="schedule-time">${v.scheduledAt}</div>
+      <div class="schedule-bar"></div>
+      <div class="schedule-info">
+        <div class="schedule-title">${v.title}</div>
+        <div class="schedule-cap">${v.caption}</div>
+      </div>
+      <button class="btn-sm btn-ghost" onclick="cancelSchedule(${v.id}); renderSchedule();">取消</button>
+    </div>
+  `).join('');
+}
+
+function renderAnalytics() {
+  const posted = videos.filter(v => v.status === 'posted');
+  const totalViews = posted.reduce((s, v) => s + v.views, 0);
+  const totalLikes = posted.reduce((s, v) => s + v.likes, 0);
+  document.getElementById('a-views').textContent = totalViews.toLocaleString();
+  document.getElementById('a-likes').textContent = totalLikes.toLocaleString();
+  document.getElementById('a-watch').textContent = '14.2s';
+  document.getElementById('a-followers').textContent = '4,832';
+  const days = ['月','火','水','木','金','土','日'];
+  const vals = [3200, 4100, 2800, 5600, 4900, 7200, 6100];
+  const max = Math.max(...vals);
+  const chart = document.getElementById('bar-chart');
+  const labels = document.getElementById('bar-labels');
+  chart.innerHTML = vals.map((v, i) => `
+    <div class="bar-wrap">
+      <div class="bar-val" style="font-size:10px;color:var(--text3);">${(v/1000).toFixed(1)}k</div>
+      <div class="bar" style="height:${Math.round((v/max)*130)}px;background:${i===5||i===6?'var(--accent)':'var(--surface2)'};" title="${days[i]}: ${v.toLocaleString()}再生"></div>
+    </div>
+  `).join('');
+  labels.innerHTML = days.map(d => `<div style="flex:1;text-align:center;font-size:10px;color:var(--text3);">${d}</div>`).join('');
+  const tbody = document.getElementById('analytics-table-body');
+  const sorted = [...posted].sort((a, b) => b.views - a.views);
+  tbody.innerHTML = sorted.map(v => {
+    const trend = Math.random() > 0.4;
+    return `<tr>
+      <td style="font-size:12px;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${v.title.split(' ')[0]}</td>
+      <td style="font-size:12px;">${v.views.toLocaleString()}</td>
+      <td style="font-size:12px;">${v.likes.toLocaleString()}</td>
+      <td class="${trend?'trend-up':'trend-down'}" style="font-size:12px;">${trend?'▲':'▼'} ${Math.floor(Math.random()*20+1)}%</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderAccounts() {
+  const el = document.getElementById('account-grid');
+  el.innerHTML = accounts.map(a => `
+    <div class="account-card ${a.selected?'selected':''}" onclick="selectAccount(${a.id})">
+      <div class="account-avatar" style="background:${a.color};">${a.init}</div>
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="account-name">${a.name}</div>
+          <span style="display:inline-flex;align-items:center;gap:3px;background:#0a2a1a;border:1px solid rgba(34,197,94,0.35);color:#22c55e;font-size:9px;font-weight:600;padding:1px 6px;border-radius:999px;"><span style="width:4px;height:4px;border-radius:50%;background:#22c55e;display:inline-block;"></span>Connected</span>
+        </div>
+        <div class="account-handle">${a.handle}</div>
+        <div class="account-followers">フォロワー ${a.followers}</div>
+      </div>
+      ${a.selected ? '<span style="color:var(--accent);font-size:18px;">✓</span>' : ''}
+    </div>
+  `).join('');
+}
+
+let oauthNewAccount = null;
+
+function openOAuth() {
+  oauthNewAccount = null;
+  oauthStep1();
+  openModal('modal-oauth');
+}
+
+function oauthSetStep(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById('oauth-s'+i).classList.toggle('active', i===n);
+    const dot = document.getElementById('ostep-'+i);
+    dot.classList.remove('active','done');
+    if (i < n) dot.classList.add('done');
+    else if (i === n) dot.classList.add('active');
+    dot.querySelector('.oauth-step-dot').textContent = i < n ? '✓' : i;
+  });
+}
+
+function oauthStep1() { oauthSetStep(1); }
+
+function oauthStep2() {
+  oauthSetStep(2);
+}
+
+function oauthStep3() {
+  oauthSetStep(3);
+  const newNames = ['サイエンスラボ','知識チャンネル','学びTube','なるほどラボ'];
+  const newHandles = ['@sciencelabo','@chishiki_ch','@manabitube','@naruhodo_lab'];
+  const colors = ['#ec4899','#14b8a6','#8b5cf6','#f97316'];
+  const idx = accounts.length % newNames.length;
+  const uid = Math.floor(Math.random()*9000)+1000;
+  const tok = Array.from({length:32},()=>'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random()*36)]).join('');
+  const rtok = Array.from({length:32},()=>'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random()*36)]).join('');
+  oauthNewAccount = { id: accounts.length+1, name: newNames[idx], handle: newHandles[idx], followers: String(Math.floor(Math.random()*3000+200)), color: colors[idx], init: newNames[idx][0], selected: false };
+  const expiry = new Date(); expiry.setDate(expiry.getDate()+1);
+  document.getElementById('oauth-token-display').innerHTML =
+    `<span style="color:var(--text3);">// Token Exchange Response</span>\n` +
+    `<span class="json-key">"access_token"</span>:  <span class="json-str">"${tok}"</span>\n` +
+    `<span class="json-key">"token_type"</span>:    <span class="json-str">"Bearer"</span>\n` +
+    `<span class="json-key">"expires_in"</span>:    <span class="json-num">86400</span>\n` +
+    `<span class="json-key">"refresh_token"</span>: <span class="json-str">"${rtok}"</span>\n` +
+    `<span class="json-key">"open_id"</span>:       <span class="json-str">"${uid}_clipflow"</span>\n` +
+    `<span class="json-key">"scope"</span>:         <span class="json-str">"video.upload,video.list,user.info.basic"</span>`;
+}
+
+function oauthFinish() {
+  if (oauthNewAccount) {
+    accounts.push(oauthNewAccount);
+    addLog('success', `TikTokアカウント連携完了: ${oauthNewAccount.name} (${oauthNewAccount.handle})`, now());
+  }
+  closeModal('modal-oauth');
+  renderAccounts();
+  toast('アカウント連携完了 / Account connected', 'success');
+}
+
+function selectAccount(id) {
+  accounts.forEach(a => a.selected = a.id === id);
+  renderAccounts();
+  const a = accounts.find(x => x.id === id);
+  toast(`アカウント切替: ${a.name}`, 'info');
+}
+
+function previewHTML(v) {
+  return `<img class="modal-preview-thumb" src="${v.thumb}" onerror="this.style.display='none'" alt="">
+    <div><div class="modal-preview-title">${v.title}</div><div class="modal-preview-date" style="font-size:12px;color:var(--text3);">${v.caption}</div></div>`;
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  if (id === 'modal-postnow') { stopSubtitleCycle(); previewPlaying = false; }
+}
+document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+
+function addLog(type, msg, time) { logs.push({ type, msg, time }); renderLogs(); saveState(); }
+
+function now() {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+
+function toast(msg, type='info') {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  const colors = { success:'var(--green)', info:'var(--blue)', warn:'var(--amber)', error:'var(--red)' };
+  t.className = 'toast';
+  t.innerHTML = `<div class="toast-dot" style="background:${colors[type]||colors.info};"></div><span>${msg}</span>`;
+  c.appendChild(t);
+  requestAnimationFrame(() => { t.classList.add('show'); });
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 3000);
+}
+</script>
+</body>
+</html>
