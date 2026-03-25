@@ -397,9 +397,9 @@ textarea.form-input { resize: vertical; min-height: 80px; }
     </div>
     <div class="sidebar-footer">
       <div class="footer-links">
-        <span class="footer-link" onclick="openModal('modal-privacy')">Privacy Policy</span>
-        <span class="footer-link" onclick="openModal('modal-terms')">Terms of Use</span>
-        <span class="footer-link" onclick="openModal('modal-privacy')" style="color:var(--text3);">v1.4.2</span>
+        <a class="footer-link" href="privacy.html" target="_blank">Privacy Policy</a>
+        <a class="footer-link" href="terms.html" target="_blank">Terms of Use</a>
+        <span class="footer-link" style="text-decoration:none;cursor:default;">v1.4.2</span>
       </div>
       <div class="user-row" onclick="doLogout()">
         <div class="user-avatar" id="user-avatar">D</div>
@@ -703,7 +703,7 @@ textarea.form-input { resize: vertical; min-height: 80px; }
 
         <div style="font-size:11px;color:var(--text3);line-height:1.6;">
           AI生成ラベルを有効にすると、TikTok側でコンテンツに自動タグが付与されます。<br>
-          <span style="color:var(--accent2);cursor:pointer;" onclick="openModal('modal-privacy')">コンテンツポリシーを確認</span>
+          <span style="color:var(--accent2);cursor:pointer;"><a href="privacy.html" target="_blank" style="color:var(--accent2);text-decoration:none;">コンテンツポリシーを確認</a></span>
         </div>
       </div>
     </div>
