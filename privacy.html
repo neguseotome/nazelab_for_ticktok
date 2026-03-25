@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — ClipFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: #0f0f11; color: #f0f0f4; min-height: 100vh; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 40px; border-bottom: 1px solid #2e2e38; background: #18181c; }
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.nav-logo-icon { width: 30px; height: 30px; background: #5b6ef5; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.nav-logo-icon svg { width: 16px; height: 16px; fill: white; }
+.nav-logo-name { font-size: 16px; font-weight: 600; }
+.nav-links { display: flex; gap: 24px; }
+.nav-links a { font-size: 13px; color: #9898b0; text-decoration: none; }
+.nav-links a:hover { color: #f0f0f4; }
+.nav-links a.active { color: #7b8fff; }
+.container { max-width: 720px; margin: 0 auto; padding: 60px 24px 80px; }
+.badge { display: inline-block; background: rgba(91,110,245,0.12); border: 1px solid rgba(91,110,245,0.3); color: #7b8fff; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 16px; }
+h1 { font-size: 32px; font-weight: 600; margin-bottom: 8px; }
+.meta { font-size: 13px; color: #5a5a70; margin-bottom: 48px; }
+.section { margin-bottom: 40px; }
+h2 { font-size: 16px; font-weight: 600; color: #f0f0f4; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #2e2e38; }
+p { font-size: 14px; color: #9898b0; line-height: 1.8; margin-bottom: 12px; }
+ul { padding-left: 20px; margin-bottom: 12px; }
+li { font-size: 14px; color: #9898b0; line-height: 1.8; margin-bottom: 4px; }
+.highlight-box { background: #18181c; border: 1px solid #2e2e38; border-left: 3px solid #5b6ef5; border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; font-size: 13px; color: #9898b0; line-height: 1.7; }
+.contact-box { background: #18181c; border: 1px solid #2e2e38; border-radius: 10px; padding: 24px; margin-top: 40px; }
+.contact-box h3 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.contact-box a { color: #7b8fff; }
+.footer { text-align: center; padding: 32px; border-top: 1px solid #2e2e38; font-size: 12px; color: #5a5a70; }
+.footer a { color: #5a5a70; margin: 0 10px; text-decoration: none; }
+.footer a:hover { color: #9898b0; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.54V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+    </div>
+    <span class="nav-logo-name">ClipFlow</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">App</a>
+    <a href="privacy.html" class="active">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="badge">Legal</div>
+  <h1>Privacy Policy</h1>
+  <div class="meta">Last updated: March 25, 2026 &nbsp;·&nbsp; Effective: March 25, 2026</div>
+
+  <div class="section">
+    <h2>1. Introduction</h2>
+    <p>ClipFlow ("we," "us," or "our") operates a TikTok content management platform that enables creators to schedule, publish, and analyze their TikTok videos. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our service.</p>
+    <div class="highlight-box">ClipFlow is an independent third-party application and is not affiliated with, endorsed by, or sponsored by TikTok or ByteDance Ltd. Our use of the TikTok API is governed by TikTok's API Terms of Service.</div>
+  </div>
+
+  <div class="section">
+    <h2>2. Information We Collect</h2>
+    <p>We collect the following categories of information:</p>
+    <ul>
+      <li><strong>Account Information:</strong> Email address and password (hashed) used to log in to ClipFlow.</li>
+      <li><strong>TikTok Account Data:</strong> TikTok user ID, display name, follower count, and connected account handles obtained via TikTok's OAuth 2.0 authorization flow.</li>
+      <li><strong>Content Metadata:</strong> Video titles, captions, hashtags, scheduled post times, and post status (draft / scheduled / published). We do not store raw video files.</li>
+      <li><strong>API Tokens:</strong> OAuth access tokens and refresh tokens, stored in encrypted form, used to communicate with the TikTok Content Posting API on your behalf.</li>
+      <li><strong>Usage Analytics:</strong> In-app actions (e.g., pages visited, buttons clicked) collected in aggregate to improve the service.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>3. How We Use Your Information</h2>
+    <p>We use collected information exclusively to:</p>
+    <ul>
+      <li>Authenticate you and maintain your session.</li>
+      <li>Execute scheduled video uploads to TikTok via the Content Posting API.</li>
+      <li>Display analytics data (views, likes, engagement) sourced from the TikTok API.</li>
+      <li>Send service-related notifications (post success / failure alerts).</li>
+      <li>Improve application stability and user experience.</li>
+    </ul>
+    <p>We do <strong>not</strong> use your data for advertising, sell your data to third parties, or use your content to train AI or machine learning models.</p>
+  </div>
+
+  <div class="section">
+    <h2>4. TikTok API and Data Sharing</h2>
+    <p>ClipFlow integrates with the TikTok Content Posting API and TikTok for Developers platform. By connecting your TikTok account, you authorize ClipFlow to act on your behalf for the following scopes:</p>
+    <ul>
+      <li><code style="background:#222228;padding:2px 6px;border-radius:4px;font-size:12px;">video.upload</code> — Upload and publish videos to TikTok.</li>
+      <li><code style="background:#222228;padding:2px 6px;border-radius:4px;font-size:12px;">video.list</code> — Retrieve your published video list and metrics.</li>
+      <li><code style="background:#222228;padding:2px 6px;border-radius:4px;font-size:12px;">user.info.basic</code> — Read your TikTok display name and follower count.</li>
+    </ul>
+    <p>Data exchanged with TikTok is subject to TikTok's own Privacy Policy. We transmit only the minimum data required for each API operation.</p>
+  </div>
+
+  <div class="section">
+    <h2>5. AI-Generated Content Disclosure</h2>
+    <p>ClipFlow is designed for creators who produce AI-assisted video content. In compliance with TikTok's AI Content Policy, ClipFlow provides an "AI Generated" label toggle on the publishing screen. When enabled, this label is applied to your video at upload time via the API.</p>
+    <p>Creators are solely responsible for accurately labeling AI-generated content in accordance with TikTok's current policies.</p>
+  </div>
+
+  <div class="section">
+    <h2>6. Data Retention and Deletion</h2>
+    <p>OAuth access tokens are stored for the duration of your active subscription and are automatically invalidated upon account disconnection. You may delete your ClipFlow account and all associated data at any time by contacting us at the address below. Upon deletion, all stored tokens and metadata are permanently removed within 30 days.</p>
+  </div>
+
+  <div class="section">
+    <h2>7. Security</h2>
+    <p>We use industry-standard encryption (AES-256) for stored credentials and TLS 1.3 for data in transit. We conduct regular security reviews and do not store plaintext passwords or API tokens.</p>
+  </div>
+
+  <div class="section">
+    <h2>8. Children's Privacy</h2>
+    <p>ClipFlow is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe we have inadvertently collected such information, please contact us immediately.</p>
+  </div>
+
+  <div class="section">
+    <h2>9. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. We will notify registered users of material changes via email or in-app notification. Continued use of ClipFlow after changes constitutes acceptance of the updated policy.</p>
+  </div>
+
+  <div class="contact-box">
+    <h3>Contact Us / お問い合わせ</h3>
+    <p style="font-size:13px;color:#9898b0;margin-top:8px;">For privacy-related inquiries or data deletion requests:<br>
+    Email: <a href="mailto:privacy@clipflow.app">privacy@clipflow.app</a><br>
+    Website: <a href="https://clipflow.app">https://clipflow.app</a></p>
+  </div>
+</div>
+
+<div class="footer">
+  &copy; 2026 ClipFlow. All rights reserved.
+  <br style="margin-bottom:8px;">
+  <a href="index.html">App</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms of Use</a>
+</div>
+
+</body>
+</html>
